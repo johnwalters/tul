@@ -1,7 +1,9 @@
 
     <i class="add fas fa-plus text-info mt-1 mb-1" (click)="openModal()"></i>
 
-  <div class="backdrop" *ngIf="isOpen" ></div>
+  @if (isOpen) {
+<div class="backdrop" ></div>
+}
   <div class="modal" tabindex="-1" role="dialog"  [ngStyle]="{'display':display}">
     <div class="modal-dialog" role="document">
       <div class="modal-content">

@@ -5,9 +5,10 @@ import { Workout } from '../workout';
 import { WeightUnitOfMeasure } from '../WeightUnitOfMeasure';
 import { ExersizeSessionModel } from './ExersizeSessionModel';
 import { ExersizeSession } from '../ExersizeSession';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Component({
+  standalone: false,
   selector: 'app-workout',
   templateUrl: './workout.component.html',
   styleUrls: ['./workout.component.css']

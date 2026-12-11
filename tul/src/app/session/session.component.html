@@ -10,7 +10,7 @@
   <div class="col-8 text-center">
     <h4>{{exersizeName}}</h4>
   </div>
-  <div class="col text-right">
+  <div class="col text-end">
 
   </div>
 </div>
@@ -25,7 +25,7 @@
         (click)="setUm('pounds')">
         P
       </button>
-      <button type="button" class="btn btn-sm ml-1 mr-1"
+      <button type="button" class="btn btn-sm ms-1 me-1"
         [ngClass]="{ 'btn-info': exersizeSession.weightUnitOfMeasure === 1,'btn-outline-info': exersizeSession.weightUnitOfMeasure !== 1 }"
         (click)="setUm('kilograms')">
         K

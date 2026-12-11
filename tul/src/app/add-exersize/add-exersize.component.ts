@@ -4,6 +4,7 @@ import { Workout } from '../workout';
 import { ExersizeSession } from '../ExersizeSession';
 
 @Component({
+  standalone: false,
   selector: 'app-add-exersize',
   templateUrl: './add-exersize.component.html',
   styleUrls: ['./add-exersize.component.css']

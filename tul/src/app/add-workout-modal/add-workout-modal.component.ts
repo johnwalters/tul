@@ -1,7 +1,8 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Component({
+  standalone: false,
   selector: 'app-add-workout-modal',
   templateUrl: './add-workout-modal.component.html',
   styleUrls: ['./add-workout-modal.component.css']

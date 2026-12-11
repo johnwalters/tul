@@ -2,10 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { ExersizeService } from '../exersize.service';
 import { Exersize } from '../exersize';
 import { Workout } from '../workout';
-import * as moment from 'moment';
+import moment from 'moment';
 import { WeightUnitOfMeasure } from '../WeightUnitOfMeasure';
 
 @Component({
+  standalone: false,
   selector: 'app-test',
   templateUrl: './test.component.html',
   styleUrls: ['./test.component.css']

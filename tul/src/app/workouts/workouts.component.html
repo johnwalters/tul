@@ -10,15 +10,17 @@
   <div class="col text-center">
     <h4>Workouts</h4>
   </div>
-  <div class="col text-right">
+  <div class="col text-end">
     <app-add-workout-modal (addWorkout)="addWorkout($event)">
     </app-add-workout-modal>
   </div>
 </div>
 <div class="row">
   <div class="col">
-    <table class=" ">
-      <tr *ngFor="let model of workoutModels" >
+    <table>
+      <tbody>
+      @for (model of workoutModels; track model) {
+      <tr>
         <td class="workout-date" (click)="navToWorkout(model.workout.date)">
           <span class="workout-date">
             <a routerLink="/workout/{{model.workout.dateYYYYMMDD()}}">{{model.workout.dateMMMDD()}} </a>
@@ -32,6 +34,9 @@
             </div>
           </div>
         </td>
+      </tr>
+      }
+      </tbody>
     </table>
   </div>
 </div>

@@ -1,17 +1,19 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AddWorkoutModalComponent } from './add-workout-modal.component';
+
+import { AppModule } from '../app.module';
 
 describe('AddWorkoutModalComponent', () => {
   let component: AddWorkoutModalComponent;
   let fixture: ComponentFixture<AddWorkoutModalComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ AddWorkoutModalComponent ]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AppModule]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(AddWorkoutModalComponent);

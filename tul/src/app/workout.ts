@@ -2,7 +2,7 @@ import { KeyedCollection } from './utilities/KeyedCollection';
 import { ExersizeSession } from './ExersizeSession';
 import { Exersize } from './exersize';
 import { WorkoutData } from './WorkoutData';
-import * as moment from 'moment';
+import moment from 'moment';
 
 export class Workout {
   date: Date;

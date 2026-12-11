@@ -1,25 +1,19 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { AppModule } from '../app.module';
+import { ExersizeService } from '../exersize.service';
 import { WorkoutComponent } from './workout.component';
 
 describe('WorkoutComponent', () => {
-  let component: WorkoutComponent;
-  let fixture: ComponentFixture<WorkoutComponent>;
+  beforeEach(() => localStorage.clear());
+  afterEach(() => localStorage.clear());
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ WorkoutComponent ]
-    })
-    .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(WorkoutComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders stored exercises for a dated workout route', async () => {
+    await TestBed.configureTestingModule({ imports: [AppModule] }).compileComponents();
+    TestBed.inject(ExersizeService).createWorkoutForDate(new Date(2025, 0, 31));
+    const router = await RouterTestingHarness.create();
+    const workout = await router.navigateByUrl('/workout/20250131', WorkoutComponent);
+    expect(workout.exersizeSessionModels).toHaveLength(5);
+    expect(router.routeNativeElement.textContent).toContain('seated row');
   });
 });

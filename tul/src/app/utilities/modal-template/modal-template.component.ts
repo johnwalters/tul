@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-modal-template',
   template: `<button type="button" class="btn btn-info btn-lg" (click)="openModal()">click to open</button>
-  <div class="backdrop" *ngIf="isOpen" ></div>
+  @if (isOpen) {
+<div class="backdrop" ></div>
+}
   <div class="modal" tabindex="-1" role="dialog"  [ngStyle]="{'display':display}">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -16,7 +19,7 @@ import { Component, OnInit } from '@angular/core';
           <p>Model body text</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" (click)="onCloseHandled()" >Close</button>
+          <button type="button" class="btn btn-secondary" (click)="onCloseHandled()" >Close</button>
         </div>
       </div>
     </div>

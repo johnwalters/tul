@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ExersizeService } from '../exersize.service';
 
 @Component({
+  standalone: false,
   selector: 'app-settings',
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css']

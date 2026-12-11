@@ -4,9 +4,10 @@ import { Workout } from '../workout';
 import { ExersizeService } from '../exersize.service';
 import { ExersizeSession } from '../ExersizeSession';
 import { WeightUnitOfMeasure } from '../WeightUnitOfMeasure';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Component({
+  standalone: false,
   selector: 'app-session',
   templateUrl: './session.component.html',
   styleUrls: ['./session.component.css']

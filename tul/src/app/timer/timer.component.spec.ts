@@ -1,25 +1,22 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { AppModule } from '../app.module';
 import { TimerComponent } from './timer.component';
 
 describe('TimerComponent', () => {
-  let component: TimerComponent;
-  let fixture: ComponentFixture<TimerComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ TimerComponent ]
-    })
-    .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(TimerComponent);
-    component = fixture.componentInstance;
+  it('starts, advances, and clears the timer', async () => {
+    await TestBed.configureTestingModule({ imports: [AppModule] }).compileComponents();
+    const fixture = TestBed.createComponent(TimerComponent);
     fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    const timer = fixture.componentInstance;
+    timer.startTimer();
+    try {
+      expect(timer.startText).toBe('Stop');
+      await new Promise(resolve => setTimeout(resolve, 25));
+      expect(timer.counter).toBeGreaterThan(0);
+    } finally {
+      timer.clearTimer();
+    }
+    expect(timer.startText).toBe('Start');
+    expect(timer.isRunning).toBe(false);
   });
 });

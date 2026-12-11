@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { Workout } from '../workout';
 
 @Component({
+  standalone: false,
   selector: 'app-workouts',
   templateUrl: './workouts.component.html',
   styleUrls: ['./workouts.component.css']
